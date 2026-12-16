@@ -1,0 +1,75 @@
+.learnDock,.dockIntro,.dockActions,.labTools,.labTabs,.labZoom,.labRow,.labFoot,.pinStats,.pastScores>div{display:flex;align-items:center}
+.learnDock{scroll-margin-top:16px;margin-top:32px;padding:22px 30px;background:#e9f4ed;border-radius:24px;gap:18px;justify-content:space-between;color:var(--dark)}
+.dockIntro{gap:18px}.dockIntro>svg{width:42px;height:42px;color:var(--green)}
+.learnDock b{font-size:19px}.learnDock p{font-size:16px}.dockActions{flex:none;gap:12px}.dockActions .btn{font-size:15px;padding:11px 19px;min-height:46px}
+.studyStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.studyStats div{font-size:14px;background:#fff0e7;border-radius:16px;padding:16px;color:var(--dark)}
+.studyStats div:nth-child(2){background:#e3f2e9}.studyStats div:last-child{background:#f0eaf9}
+.studyStats strong{font:32px Fraunces;display:block;margin-bottom:4px}
+.focusBox{background:#eff6f2;padding:21px;border-radius:18px;color:var(--dark)}
+.focusBox p,.mini b+p{margin-top:6px}
+.dashDialog h3{margin-top:26px}
+.statLine{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px 12px;margin:16px 0}
+.statLine .link{justify-content:start}.statLine span,.pastScores small{font-size:14px}
+.statLine progress{grid-column:1/-1;margin:0;height:7px}
+.weak::-webkit-progress-value{background:#be4c70}.weak::-moz-progress-bar{background:#be4c70}
+.pastScores{margin:14px 0;max-height:300px;overflow:auto}
+.pastScores>div{border-bottom:1px solid var(--line);padding:10px 5px;justify-content:space-between}
+.pastScores small{display:block}.pastScores b{color:var(--dark)}
+@media(min-width:791px){nav{gap:clamp(14px,2vw,34px)}}
+@media(max-width:1080px){.learnDock{padding:20px}.dockIntro>svg{display:none}}
+@media(max-width:940px){.learnDock{align-items:start;flex-direction:column}.dockActions{flex-wrap:wrap}}
+@media(min-width:791px) and (max-width:1020px){nav{gap:14px}nav a:first-child{display:none}.bar .remind span{position:absolute;left:-9999px}.bar .remind{padding:11px}}
+@media(max-width:560px){.learnDock{margin-top:18px}.learnDock b{font-size:17px}.dockActions{gap:9px}.dockActions .btn{padding:10px 14px;font-size:14px}.studyStats{gap:6px}.studyStats div{padding:12px 8px;line-height:1.3}.studyStats strong{font-size:26px}.statLine{gap:6px}.statLine .link{font-size:14px}}
+/* Laboratorium model silikon */
+.labDialog{width:min(96vw,1060px)}
+.labDialog #content{padding:18px 26px 22px}
+.labTabs{gap:5px;background:#f1f2ed;padding:5px;border-radius:30px;width:max-content;max-width:100%;margin-bottom:18px}
+.labTabs button{padding:9px 20px;border-radius:30px;font-weight:bold;font-size:15px;color:#405956;text-align:center}
+.labTabs button[aria-pressed=true]{background:var(--green);color:white}
+.labLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);gap:24px}
+.labView{min-width:0}
+.labScene{position:relative;background:radial-gradient(ellipse at center,#fffdf9,#f3f3ec 70%,#e6ede8);border-radius:22px;overflow:hidden}
+#labCanvas{display:block;width:100%;height:clamp(295px,31vw,383px);touch-action:none;outline-offset:-3px;filter:drop-shadow(0 9px 8px #54283020)}
+.labTag,#labAngle{position:absolute;top:13px;pointer-events:none;color:#40635a;font-size:13px;font-weight:bold}
+.labTag{left:16px;letter-spacing:.11em}
+#labAngle{right:16px}
+.labTools,.labRow,.rangeEnds{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.labTools{margin:12px 0}.labZoom{gap:6px}
+.labZoom button{border-radius:12px;min-width:38px;min-height:38px;background:#e8f1eb;text-align:center;font-size:23px;color:var(--green);font-weight:bold}
+.labZoom button:hover{background:#cde2d4}
+#labTip{margin:0;font-size:15px;line-height:1.45}
+#labPanel{border:1px solid #e2e8df;padding:18px;border-radius:22px;align-self:start;background:white;min-width:0}
+#labPanel .eyebrow{letter-spacing:.08em;font-size:12px}
+#labPanel h3{margin-top:10px}#labPanel p{font-size:16px;margin-top:12px;line-height:1.44}
+#labPanel .wide,#traceEnd>.btn{margin-top:15px;width:100%;display:flex;justify-content:center;text-align:center}
+#labPanel label{margin-top:12px}
+#labPanel select{padding-block:9px}
+#labPanel .onlyPin{display:flex;align-items:center;gap:8px;font-size:14px;margin:14px 0}
+#labPanel .onlyPin input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:none}
+.pinStats{align-items:flex-start;margin:13px 0;padding:12px;background:#f8f4ef;border-radius:13px;gap:10px}
+.pinStats span{flex:1;font-size:14px}
+.pinStats b{display:block;color:var(--dark);font-size:16px;line-height:1.35}
+#labPanel input[type=range]{padding:0;accent-color:var(--green);cursor:pointer}
+#alphaText{float:right;color:var(--green)}
+.rangeEnds{font-size:14px}
+.labHelp{margin-top:14px;border-top:1px solid var(--line);border-bottom:0;padding:14px 0 0}
+.labHelp summary{font-size:16px}
+#labStatus:not(:empty){margin:10px 0 0;padding:10px 14px;background:#e8f4ed;border-radius:14px;color:var(--dark);font-size:15px;font-weight:bold}
+.sideLabel{font-weight:bold;color:#375e54;font-size:14px}
+#pathProgress{margin-top:16px}
+@media(max-width:800px){
+ .labLayout{grid-template-columns:1fr;gap:14px}
+ .labTabs{width:100%}.labTabs button{flex:1;padding:9px 4px;font-size:14px}
+ .labDialog #content{padding:13px 14px 18px}
+ #labCanvas{height:clamp(220px,60vw,350px)}
+ #labPanel{padding:16px}.labTools .link{font-size:14px}.labTools{gap:7px}
+ .labTag,#labAngle{font-size:12px;top:10px}
+ .labTabs{margin-bottom:12px}
+}
+@media(max-width:375px){.labDialog #content{padding:12px 10px}.labZoom button{min-width:31px;min-height:34px}.labTabs button{font-size:13px}.labTools .link{font-size:13px}}
+/* Pertahankan letak model saat memberi umpan balik di tengah latihan. */
+.labMessage{display:grid}
+.labMessage>*{grid-area:1/1}
+.labMessage:has(#labStatus:not(:empty)) #labTip{visibility:hidden}
+.labMessage #labStatus:not(:empty){margin:0;align-self:start;padding:0;background:none;color:var(--green);line-height:1.45}

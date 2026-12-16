@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f6">
+  <title>BreastAware • Belajar tentang kesehatan payudara</title>
+  <meta name="description" content="Pelajari kesehatan payudara dan langkah SADARI melalui sepuluh modul, simulasi interaktif, serta kuis mandiri.">
+  <link rel="icon" href="assets/pita.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/vendor/qr.js"></script>
+  <script defer src="modul.js"></script>
+  <script defer src="akun.js"></script>
+  <script defer src="kuis.js"></script>
+  <script defer src="pengingat.js"></script>
+  <script defer src="belajar.js"></script>
+  <script defer src="alarm.js"></script>
+  <link rel="stylesheet" href="v4.css">
+  <script defer src="assets/manpro.js"></script>
+  <script defer src="mesh.js"></script>
+  <script defer src="simulasi.js"></script>
+  <script defer src="progres.js"></script>
+  <link rel="stylesheet" href="v5.css">
+  <link rel="stylesheet" href="v6.css">
+  <script defer src="config.js"></script>
+  <script defer src="soal.js"></script>
+  <script defer src="v6.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main id="entry" aria-labelledby="entryTitle">
+    <div class="cover">
+      <div class="logo"><img src="assets/pita.svg" alt="" width="35" height="43">Breast<span>Aware</span></div>
+      <div class="coverCopy">
+        <div class="eyebrow"><i data-icon="flower"></i> Edukasi kesehatan payudara</div>
+        <h1>Kenali tubuhmu,<br><em>sayangi dirimu.</em></h1>
+        <p>Pelajari perubahan payudara dan langkah SADARI melalui sepuluh modul, simulasi 3D, dan kuis.</p>
+      </div>
+      <div class="friends"><img src="assets/sahabat.png" alt="Tiga sahabat bersama, salah satunya mengenakan pita merah muda." width="1402" height="1122" fetchpriority="high"></div>
+    </div>
+    <div id="entryPanel"><noscript>Aktifkan JavaScript untuk membuka BreastAware.</noscript></div>
+  </main>
+  <div id="app" hidden>
+  <a class="skip" href="#utama">Ke isi utama</a>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#beranda"><img src="assets/pita.svg" alt="" width="35" height="43">Breast<span>Aware</span></a>
+      <nav id="nav" aria-label="Menu utama">
+        <a href="#beranda" aria-current="location">Beranda</a>
+        <a href="#dashboard" data-action="dashboard">Dashboard</a>
+        <a href="#modul">Modul Belajar</a>
+        <a href="#simulasi">Simulasi</a>
+        <a href="#kuis">Kuis</a>
+      </nav>
+      <div class="controls"><button class="remind" data-action="remind"><i data-icon="bell"></i><span>Pengingat</span></button>
+      <button class="account" data-action="account"><i data-icon="user"></i><span>Masuk</span></button></div>
+      <button id="menu" class="circle" aria-label="Menu navigasi" aria-expanded="false" aria-controls="nav" data-action="menu"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <main id="utama">
+    <button id="due" data-action="remind" role="status" hidden></button>
+    <section id="beranda">
+      <div class="wrap hero">
+        <div class="intro">
+          <div id="greeting"></div>
+          <div class="eyebrow"><i data-icon="flower"></i> Edukasi kesehatan payudara</div>
+          <h1>Kenali tubuhmu,<br><em>sayangi dirimu.</em></h1>
+          <p>Belajar mengenali perubahan payudara dan cara melakukan SADARI lewat panduan bertahap dan simulasi interaktif.</p>
+          <div class="buttons">
+            <a href="#modul" id="learnStart" class="btn">Mulai Belajar <i data-icon="right"></i></a>
+            <button data-action="startSim" class="btn outline"><i data-icon="play"></i>Simulasi 3D</button>
+          </div>
+        </div>
+        <div class="portrait"><img src="assets/sahabat.png" alt="Tiga perempuan tersenyum bersama, salah satunya mengenakan pita merah muda." width="1402" height="1122" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section class="wrap learnDock" id="dashboard">
+      <div class="dockIntro"><svg viewBox="0 0 50 50" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M8 40h34M12 32v-8m12 8V15m12 17V8"/></svg>
+        <div><b id="teaserTitle"></b><p id="teaserText"></p></div>
+      </div>
+      <div class="dockActions"><button class="btn outline" data-action="dashboard">Dashboard</button><button class="btn" data-action="adapt">Latihan adaptif</button></div>
+    </section>
+    <section class="wrap extras" aria-label="Aktivitas tambahan">
+      <button type="button" data-action="myths"><i data-icon="flower"></i><span><b>Mitos atau fakta?</b><small>Tebak 16 pernyataan dan cek sumbernya</small></span><i data-icon="right"></i></button>
+      <button type="button" data-action="survey"><i data-icon="star"></i><span><b>Nilai pengalamanmu</b><small>Kuesioner kepuasan · Skala 1–5</small></span><i data-icon="right"></i></button>
+    </section>
+    <section id="modul" class="wrap block">
+      <div class="sectionTitle">
+        <div><h2>Modul belajar <i data-icon="sprig"></i></h2>
+        <p>10 modul dengan 50 subbab. Buka daftar isi, coba kasusnya, lalu uji pemahamanmu.</p></div>
+        <div class="progressBox" id="studyMeter">
+          <div><span>Progres belajar</span><strong id="count" aria-live="polite"></strong></div>
+          <progress id="progress" value="0" max="10" aria-label="Modul selesai"></progress>
+        </div>
+      </div>
+      <div class="grid" id="cards"></div>
+    </section>
+    <div class="practice">
+      <div class="wrap duo">
+        <section id="simulasi">
+          <div class="eyebrow"><i data-icon="map"></i> Latihan interaktif</div>
+          <h2>Simulasi SADARI 3D</h2>
+          <p>Putar model silikon MANPRO V4, jelajahi 16 benjolan buatan, lalu uji ingatan lokasi dan ikuti pola perabaan.</p>
+          <div class="buttons"><button class="btn" data-action="startSim">Buka model 3D</button><button class="link" data-action="legacy">Peta 2D</button><button class="link" data-action="qr"><i data-icon="qr"></i> QR 2D</button></div>
+        </section>
+        <section id="kuis">
+          <div class="eyebrow"><i data-icon="book"></i> Kuis awal &amp; akhir</div>
+          <h2>Uji pemahamanmu</h2>
+          <p>Kerjakan 15 dari 45 soal acak. Cek hasil per topik dan coba lagi soal yang masih keliru.</p>
+          <p id="score"></p>
+          <div class="buttons"><button class="btn" data-action="quiz">Mulai Kuis <i data-icon="right"></i></button></div>
+        </section>
+      </div>
+    </div>
+    <section class="wrap health" id="pengingat">
+      <div><div class="eyebrow"><i data-icon="bell"></i> Health Reminder</div>
+      <h2>Jadwal untuk dirimu</h2><p>Atur waktu SADARI, ulangi materi, atau ingat jadwal konsultasimu.</p></div>
+      <button class="btn outline" data-action="remind">Atur pengingat <i data-icon="right"></i></button>
+    </section>
+    <section class="wrap feedbackLine"><div><h2>Bagaimana pengalamanmu?</h2><p>Bantu kami memperbaiki BreastAware dengan lima penilaian singkat.</p></div><button class="btn" data-action="survey">Isi kuesioner</button></section>
+    <section class="wrap block faq" id="pertanyaan">
+      <h2>Pertanyaan umum</h2>
+      <div>
+        <details><summary>Apa itu SADARI dan kapan dilakukan?</summary>
+          <p>SADARI adalah pemeriksaan payudara sendiri untuk mengenali perubahan dari kondisi biasanya. Kemenkes RI menyarankan hari ke-7 sampai ke-10 sejak hari pertama haid. Setelah menopause, pilih tanggal yang sama setiap bulan.</p>
+          <button class="link" data-action="read" data-id="4">Baca panduan SADARI <i data-icon="right"></i></button>
+        </details>
+        <details><summary>Bagaimana jika aku menemukan perubahan?</summary>
+          <p>Benjolan baru, perubahan kulit atau puting, maupun cairan yang tidak biasa perlu diperiksa. Segera hubungi dokter atau puskesmas meski tidak terasa nyeri. Jangan menunggu jadwal SADARI berikutnya.</p>
+          <button class="link" data-action="read" data-id="5">Persiapan konsultasi <i data-icon="right"></i></button>
+        </details>
+        <details><summary>Apakah simulasi bisa mendeteksi kanker?</summary>
+          <p>Simulasi menilai lokasi dan ciri benjolan pada alat peraga serta urutan titik pada jalur latihan. Layar tidak bisa memeriksa tubuh atau meniru sensasi perabaan. SADARI tidak menggantikan pemeriksaan medis dan skrining yang dianjurkan tenaga kesehatan.</p>
+        </details>
+        <details><summary>Di mana data belajarku disimpan?</summary>
+          <p>Masuk untuk menyimpan progres, riwayat latihan, skor, dan jadwal di profil lokal pada browser ini. Sebagai tamu, progres hanya berlaku selama sesi ini. Saat membuat akun baru, kamu bisa memilih untuk memindahkan progres. Memuat ulang halaman atau menutup tab mengakhiri sesi. Akun tidak tersinkron antarperangkat. Reset hanya berlaku untuk profil atau tamu yang sedang aktif. Acara impor perlu dihapus di kalender.</p>
+          <button class="link" data-action="clear">Reset progres dan jadwal</button>
+        </details>
+        <details><summary>Apakah pengingat bisa muncul saat situs ditutup?</summary>
+          <p>Notifikasi browser membutuhkan izin dan halaman aktif. Tab yang ditidurkan perangkat bisa terlambat memberi tahu. Agar tetap menerima pengingat saat website ditutup, gunakan aplikasi kalender. Unduh file .ics dari setiap jadwal dan impor ke kalender pribadi. Cek kembali waktu, pengulangan, serta izin notifikasi di aplikasi tersebut. Alarm disetel 10 menit sebelum belajar atau SADARI dan 1 jam sebelum konsultasi. Dukungan alarm bergantung pada aplikasi kalender.</p>
+          <button class="link" data-action="remind">Atur pengingat <i data-icon="right"></i></button>
+        </details>
+        <details><summary>Dari mana materi ini berasal?</summary>
+          <p>Materi diringkas dari sumber berikut. Setiap PDF juga memuat tautan bacaan untuk topiknya.</p>
+          <ul>
+            <li><a href="https://www.kemkes.go.id/id/cegah-kanker-payudara-dengan-sadari-dan-sadanis" target="_blank" rel="noopener">Kemenkes RI — SADARI dan SADANIS</a></li>
+            <li><a href="https://www.who.int/news-room/fact-sheets/detail/breast-cancer" target="_blank" rel="noopener">WHO — Kanker payudara</a></li>
+            <li><a href="https://www.cancer.gov/types/breast/symptoms" target="_blank" rel="noopener">National Cancer Institute — Tanda dan gejala</a></li>
+            <li><a href="https://www.cancer.org/cancer/types/breast-cancer/screening-tests-and-early-detection/american-cancer-society-recommendations-for-the-early-detection-of-breast-cancer.html" target="_blank" rel="noopener">American Cancer Society — Panduan skrining</a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><p><b>BreastAware</b> &nbsp;·&nbsp; Kelompok 1C</p>
+    <p>Prototipe edukasi yang belum divalidasi tenaga kesehatan. Gunakan layanan kesehatan untuk diagnosis dan skrining.</p>
+    <button class="link" id="endGuest" data-action="endGuest" hidden>Akhiri sesi tamu</button>
+    <a href="#beranda" class="circle" aria-label="Kembali ke atas"><i data-icon="up"></i></a>
+  </div></footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="title">
+    <div class="dialogHead"><h2 id="title"></h2><button data-action="close" aria-label="Tutup" class="circle"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="status" role="status"></div>
+</body>
+</html>
